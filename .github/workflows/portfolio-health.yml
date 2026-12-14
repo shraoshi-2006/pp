@@ -1,1 +1,48 @@
+name: Portfolio Health Check
 
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check portfolio files
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          const html = fs.readFileSync('index.html', 'utf8');
+          const checks = [
+            ['HTML document', /<!doctype html>/i],
+            ['Page title', /<title>.*<\/title>/is],
+            ['Meta description', /<meta[^>]+name=["']description["']/i],
+            ['Home section', /id=["']home["']/i],
+            ['Projects section', /id=["']projects["']/i],
+            ['Contact section', /id=["']contact["']/i]
+          ];
+
+          let failed = false;
+
+          for (const [name, pattern] of checks) {
+            const passed = pattern.test(html);
+            console.log(`${passed ? 'PASS' : 'FAIL'}: ${name}`);
+            if (!passed) failed = true;
+          }
+
+          if (failed) process.exit(1);
+          NODE
