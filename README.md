@@ -6,7 +6,7 @@ This website showcases my skills, projects, and journey as a **Web Developer** �
 ---
 
 ## 🛠️ Built With  
-- **HTML5** – Structure  
+- **HTML5** – Structure and Base 
 - **CSS3** – Styling & Responsive Design  
 - **JavaScript** – Interactivity  
 - **GitHub Pages** – Deployment  
