@@ -106,11 +106,11 @@
   }
   </script>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Inter, JetBrains Mono & Pixelify Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Pixelify+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
   <!-- FontAwesome 6 & Devicon Icons -->
@@ -118,7 +118,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=4.3">
+  <link rel="stylesheet" href="style.css?v=4.4">
 </head>
 
 <body class="loading">
@@ -669,224 +669,283 @@
 
 
     <!-- ===================================================
-         4. FEATURED PROJECTS SECTION
+         4. FEATURED PROJECTS SECTION (CURVED 3D SHOWCASE)
     =================================================== -->
-    <section id="projects" class="section-padded" aria-labelledby="projects-heading">
-      <div class="container">
+    <section id="projects" class="section-padded projects-showcase-section" aria-labelledby="projects-heading">
+      <div class="showcase-bg-vignette" aria-hidden="true"></div>
 
-        <div class="section-intro">
-          <span class="eyebrow-tag">Portfolio Work</span>
-          <h2 id="projects-heading" class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">
-            Practical software projects I've built and deployed — with live demos and public source code.
-          </p>
+      <!-- Centered Pixel-Display Header -->
+      <div class="container showcase-header">
+        <span class="eyebrow-tag">Portfolio Work</span>
+        <h2 id="projects-heading" class="showcase-title">
+          Featured Projects<br>Built to Defend &amp; Scale
+        </h2>
+        <p class="showcase-subtitle">
+          Practical security tools and full-stack web apps,<br>
+          shipped with live demos and open source code.
+        </p>
+
+        <a href="https://github.com/shraoshi-2006" target="_blank" rel="noopener noreferrer" class="showcase-pill-cta">
+          <span>Explore on GitHub</span>
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <!-- Curved 3D Concave Gallery Stage -->
+      <div class="showcase-arc-wrapper" role="region" aria-label="Interactive project gallery">
+        <div class="arc-ambient-glow" aria-hidden="true"></div>
+        <div class="arc-sparks" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
 
-        <div class="projects-wrapper">
+        <!-- Edge Fade Masks for Seamless Panoramic Bleed -->
+        <div class="arc-edge-fade arc-edge-left" aria-hidden="true"></div>
+        <div class="arc-edge-fade arc-edge-right" aria-hidden="true"></div>
 
-          <!-- 01 FLAGSHIP: NETSENTINEL -->
-          <article class="flagship-card" id="netsentinel">
-            <div class="flagship-top-bar">
-              <div class="flagship-tag-wrap">
-                <span class="badge-featured"><i class="fas fa-star" aria-hidden="true"></i> Flagship Project</span>
-                <span class="badge-category">Cybersecurity Platform</span>
-              </div>
-              <span class="project-index">01</span>
+        <!-- Center Vertical Scan Beam -->
+        <div class="arc-center-beam" aria-hidden="true">
+          <div class="beam-core"></div>
+          <div class="beam-flare"></div>
+        </div>
+
+        <!-- Perspective 3D Card Stage -->
+        <div class="showcase-arc-stage" id="showcase-arc-stage">
+
+          <!-- Decorative Far-Left Edge Flank -->
+          <div class="arc-card arc-flank arc-flank-left" aria-hidden="true">
+            <div class="arc-art art-flank-left">
+              <div class="halftone-overlay"></div>
+              <div class="flank-grid-lines"></div>
+              <i class="fas fa-terminal flank-icon"></i>
             </div>
+          </div>
 
-            <div class="flagship-body">
-              <h3 class="flagship-title">NetSentinel</h3>
-              <p class="flagship-tagline">Network Vulnerability Assessment &amp; Security Posture Management Platform
-              </p>
-
-              <p class="flagship-narrative">
-                I built NetSentinel to make network security audits understandable and practical for developers and
-                security learners. Rather than relying on confusing terminal dumps, NetSentinel runs automated socket
-                checks and deep Nmap service fingerprinting, examines HTTP security headers, and calculates a clear
-                100-point security posture score with actionable fixes.
-              </p>
-
-              <!-- Highlights Grid -->
-              <div class="flagship-highlights">
-                <div class="highlight-item">
-                  <div class="hi-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></div>
-                  <div>
-                    <h5>Dual-Engine Scanning</h5>
-                    <p>Fast Python socket pre-scans paired with deep Nmap service &amp; port fingerprinting.</p>
-                  </div>
-                </div>
-
-                <div class="highlight-item">
-                  <div class="hi-icon"><i class="fas fa-chart-pie" aria-hidden="true"></i></div>
-                  <div>
-                    <h5>100-Point Score Model</h5>
-                    <p>Transparent scoring across ports, exposed services, headers, and known risk vectors.</p>
-                  </div>
-                </div>
-
-                <div class="highlight-item">
-                  <div class="hi-icon"><i class="fas fa-user-lock" aria-hidden="true"></i></div>
-                  <div>
-                    <h5>Session Isolation</h5>
-                    <p>Client-side session separation via <code>X-User-ID</code> to prevent cross-user audit leakage.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="highlight-item">
-                  <div class="hi-icon"><i class="fas fa-file-export" aria-hidden="true"></i></div>
-                  <div>
-                    <h5>Remediation &amp; Export</h5>
-                    <p>Actionable remediation tips with one-click structured JSON audit export.</p>
-                  </div>
-                </div>
+          <!-- Project Card: 01 NetSentinel (Initial Center / Flagship) -->
+          <button type="button" class="arc-card arc-project-card is-active" data-project-index="0" data-pos="0"
+            aria-pressed="true" aria-label="Focus project: NetSentinel">
+            <div class="arc-art art-netsentinel">
+              <div class="art-mono-half">
+                <div class="halftone-overlay"></div>
               </div>
-
-              <!-- Tech Tag Pills -->
-              <div class="project-tech-tags">
-                <span class="tag">Next.js 15</span>
-                <span class="tag">FastAPI</span>
-                <span class="tag">Python 3.10+</span>
-                <span class="tag">TypeScript</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">Nmap</span>
-                <span class="tag">Docker</span>
-                <span class="tag">Tailwind CSS</span>
-              </div>
-
-              <!-- Action Links -->
-              <div class="flagship-actions">
-                <a href="https://net-sentinel-lyart.vercel.app" target="_blank" rel="noopener noreferrer"
-                  class="btn-primary">
-                  <span>Live Platform Demo</span>
-                  <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-
-                <a href="https://github.com/shraoshi-2006/NetSentinel" target="_blank" rel="noopener noreferrer"
-                  class="btn-secondary">
-                  <i class="fab fa-github" aria-hidden="true"></i>
-                  <span>View Source Code</span>
-                </a>
+              <div class="art-color-half"></div>
+              <div class="art-visual-content">
+                <span class="art-num">01</span>
+                <div class="ns-radar">
+                  <div class="ns-ring r1"></div>
+                  <div class="ns-ring r2"></div>
+                  <div class="ns-score">
+                    <strong>94</strong>
+                    <small>SCORE</small>
+                  </div>
+                </div>
+                <div class="art-card-meta">
+                  <span class="art-badge"><i class="fas fa-star" aria-hidden="true"></i> Flagship</span>
+                  <strong class="art-title">NetSentinel</strong>
+                  <span class="art-cat">Vulnerability Scanner</span>
+                </div>
               </div>
             </div>
-          </article>
+          </button>
 
-          <!-- Standard Projects Grid -->
-          <div class="projects-grid">
+          <!-- Project Card: 02 Password Checker -->
+          <button type="button" class="arc-card arc-project-card" data-project-index="1" data-pos="-1"
+            aria-pressed="false" aria-label="Focus project: Password Strength & Entropy Checker">
+            <div class="arc-art art-password">
+              <div class="art-mono-half">
+                <div class="halftone-overlay"></div>
+              </div>
+              <div class="art-color-half"></div>
+              <div class="art-visual-content">
+                <span class="art-num">02</span>
+                <div class="pw-glyph">
+                  <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                  <div class="pw-bars">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <code class="pw-bits">128-bit</code>
+                </div>
+                <div class="art-card-meta">
+                  <span class="art-badge">Web Security</span>
+                  <strong class="art-title">Password Checker</strong>
+                  <span class="art-cat">Entropy Evaluator</span>
+                </div>
+              </div>
+            </div>
+          </button>
 
-            <!-- 02: Password Strength Checker -->
-            <article class="project-card">
-              <div class="card-top">
-                <span class="card-badge">Web Security</span>
-                <span class="card-num">02</span>
+          <!-- Project Card: 03 Weather Dashboard -->
+          <button type="button" class="arc-card arc-project-card" data-project-index="2" data-pos="1"
+            aria-pressed="false" aria-label="Focus project: Dynamic Weather Dashboard">
+            <div class="arc-art art-weather">
+              <div class="art-mono-half">
+                <div class="halftone-overlay"></div>
               </div>
-              <h4 class="card-title">Password Strength &amp; Entropy Checker</h4>
-              <p class="card-desc">
-                A real-time entropy and security evaluator that assesses passwords against length patterns, character
-                diversity, and dictionary repetition without sending keystrokes across the network.
-              </p>
-              <div class="project-tech-tags">
-                <span class="tag">JavaScript</span>
-                <span class="tag">Web Crypto</span>
-                <span class="tag">HTML5 / CSS3</span>
+              <div class="art-color-half"></div>
+              <div class="art-visual-content">
+                <span class="art-num">03</span>
+                <div class="wx-dial">
+                  <i class="fas fa-cloud-sun" aria-hidden="true"></i>
+                  <span class="wx-temp">28&deg;C</span>
+                  <div class="wx-bars">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="art-card-meta">
+                  <span class="art-badge">Full-Stack Web</span>
+                  <strong class="art-title">Weather Dashboard</strong>
+                  <span class="art-cat">OpenWeather REST API</span>
+                </div>
               </div>
-              <div class="card-links">
-                <a href="https://password-checker-delta-three.vercel.app/" target="_blank" rel="noopener noreferrer"
-                  class="card-action-btn">
-                  <span>Live Demo</span> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-                <a href="https://github.com/shraoshi-2006/password_checker" target="_blank" rel="noopener noreferrer"
-                  class="card-action-btn github">
-                  <i class="fab fa-github" aria-hidden="true"></i> <span>GitHub</span>
-                </a>
-              </div>
-            </article>
+            </div>
+          </button>
 
-            <!-- 03: Weather Dashboard -->
-            <article class="project-card">
-              <div class="card-top">
-                <span class="card-badge">Full-Stack Web</span>
-                <span class="card-num">03</span>
+          <!-- Project Card: 04 Study Buddy -->
+          <button type="button" class="arc-card arc-project-card" data-project-index="3" data-pos="-2"
+            aria-pressed="false" aria-label="Focus project: Study Buddy Academic Assistant">
+            <div class="arc-art art-study">
+              <div class="art-mono-half">
+                <div class="halftone-overlay"></div>
               </div>
-              <h4 class="card-title">Dynamic Weather Dashboard</h4>
-              <p class="card-desc">
-                An interactive meteorological web application utilizing asynchronous REST APIs to fetch, parse, and
-                display dynamic multi-day forecast data with persistent search history.
-              </p>
-              <div class="project-tech-tags">
-                <span class="tag">JavaScript</span>
-                <span class="tag">OpenWeather API</span>
-                <span class="tag">LocalStorage</span>
+              <div class="art-color-half"></div>
+              <div class="art-visual-content">
+                <span class="art-num">04</span>
+                <div class="sb-term">
+                  <i class="fab fa-python" aria-hidden="true"></i>
+                  <div class="sb-lines">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="art-card-meta">
+                  <span class="art-badge">Python Tooling</span>
+                  <strong class="art-title">Study Buddy</strong>
+                  <span class="art-cat">Academic CLI Utility</span>
+                </div>
               </div>
-              <div class="card-links">
-                <a href="https://weather-dashboard-nu-jet.vercel.app/" target="_blank" rel="noopener noreferrer"
-                  class="card-action-btn">
-                  <span>Live Demo</span> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-                <a href="https://github.com/shraoshi-2006/Weather-Dashboard" target="_blank" rel="noopener noreferrer"
-                  class="card-action-btn github">
-                  <i class="fab fa-github" aria-hidden="true"></i> <span>GitHub</span>
-                </a>
-              </div>
-            </article>
+            </div>
+          </button>
 
-            <!-- 04: Study Buddy -->
-            <article class="project-card">
-              <div class="card-top">
-                <span class="card-badge">Python Tooling</span>
-                <span class="card-num">04</span>
+          <!-- Project Card: 05 Task Management App -->
+          <button type="button" class="arc-card arc-project-card" data-project-index="4" data-pos="2"
+            aria-pressed="false" aria-label="Focus project: Clean Task Management Application">
+            <div class="arc-art art-todo">
+              <div class="art-mono-half">
+                <div class="halftone-overlay"></div>
               </div>
-              <h4 class="card-title">Study Buddy Academic Assistant</h4>
-              <p class="card-desc">
-                A Python-based utility engineered to automate academic note organization, parse syllabi materials, and
-                manage deadlines for technical coursework.
-              </p>
-              <div class="project-tech-tags">
-                <span class="tag">Python 3</span>
-                <span class="tag">CLI Scripting</span>
-                <span class="tag">Data Parsing</span>
+              <div class="art-color-half"></div>
+              <div class="art-visual-content">
+                <span class="art-num">05</span>
+                <div class="td-stack">
+                  <div class="td-item done"><i class="fas fa-check" aria-hidden="true"></i><span></span></div>
+                  <div class="td-item done"><i class="fas fa-check" aria-hidden="true"></i><span></span></div>
+                  <div class="td-item"><i class="far fa-circle" aria-hidden="true"></i><span></span></div>
+                </div>
+                <div class="art-card-meta">
+                  <span class="art-badge">Frontend App</span>
+                  <strong class="art-title">Task Manager</strong>
+                  <span class="art-cat">Productivity &amp; State</span>
+                </div>
               </div>
-              <div class="card-links">
-                <a href="https://github.com/shraoshi-2006/study-buddy" target="_blank" rel="noopener noreferrer"
-                  class="card-action-btn github">
-                  <i class="fab fa-github" aria-hidden="true"></i> <span>View GitHub Repository</span>
-                </a>
-              </div>
-            </article>
+            </div>
+          </button>
 
-            <!-- 05: To-Do App -->
-            <article class="project-card">
-              <div class="card-top">
-                <span class="card-badge">Frontend App</span>
-                <span class="card-num">05</span>
-              </div>
-              <h4 class="card-title">Clean Task Management Application</h4>
-              <p class="card-desc">
-                A responsive productivity application focusing on clean state handling, priority filtering, LocalStorage
-                persistence, and keyboard accessibility.
-              </p>
-              <div class="project-tech-tags">
-                <span class="tag">JavaScript</span>
-                <span class="tag">DOM API</span>
-                <span class="tag">CSS3</span>
-              </div>
-              <div class="card-links">
-                <a href="https://to-do-list-nine-lac-37.vercel.app/" target="_blank" rel="noopener noreferrer"
-                  class="card-action-btn">
-                  <span>Live Demo</span> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-                <a href="https://github.com/shraoshi-2006/To-Do-list" target="_blank" rel="noopener noreferrer"
-                  class="card-action-btn github">
-                  <i class="fab fa-github" aria-hidden="true"></i> <span>GitHub</span>
-                </a>
-              </div>
-            </article>
-
+          <!-- Decorative Far-Right Edge Flank -->
+          <div class="arc-card arc-flank arc-flank-right" aria-hidden="true">
+            <div class="arc-art art-flank-right">
+              <div class="flank-neon-orb"></div>
+              <i class="fas fa-code flank-icon"></i>
+            </div>
           </div>
 
         </div>
-
       </div>
+
+      <!-- Compact Gallery Navigation Controls -->
+      <div class="container showcase-controls">
+        <button type="button" class="arc-nav-btn" id="arc-prev" aria-label="Previous project">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <div class="arc-dots" role="tablist" aria-label="Select featured project">
+          <button type="button" class="arc-dot is-active" data-project-index="0" role="tab" aria-selected="true"
+            aria-label="NetSentinel">01</button>
+          <button type="button" class="arc-dot" data-project-index="1" role="tab" aria-selected="false"
+            aria-label="Password Checker">02</button>
+          <button type="button" class="arc-dot" data-project-index="2" role="tab" aria-selected="false"
+            aria-label="Weather Dashboard">03</button>
+          <button type="button" class="arc-dot" data-project-index="3" role="tab" aria-selected="false"
+            aria-label="Study Buddy">04</button>
+          <button type="button" class="arc-dot" data-project-index="4" role="tab" aria-selected="false"
+            aria-label="Task Manager">05</button>
+        </div>
+
+        <button type="button" class="arc-nav-btn" id="arc-next" aria-label="Next project">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Bottom Active Project Highlights (3-Column Layout) + Links -->
+      <div class="container showcase-details" id="netsentinel" aria-live="polite">
+        <div class="showcase-features-grid" id="showcase-features-grid">
+          <div class="showcase-feature-col">
+            <h3>Dual-Engine<br>Scanning</h3>
+            <p>Fast Python socket pre-scans paired with deep Nmap service &amp; port fingerprinting.</p>
+          </div>
+          <div class="showcase-feature-col">
+            <h3>100-Point Posture<br>Score Model</h3>
+            <p>Transparent scoring across ports, exposed services, HTTP headers, and risk vectors.</p>
+          </div>
+          <div class="showcase-feature-col">
+            <h3>Session Isolation<br>&amp; JSON Export</h3>
+            <p>Client separation via X-User-ID with actionable fixes and one-click structured export.</p>
+          </div>
+        </div>
+
+        <!-- Active Project Action & Tech Bar -->
+        <div class="showcase-active-bar">
+          <div class="showcase-active-info">
+            <span class="showcase-active-eyebrow" id="showcase-active-badge">01 &bull; Flagship Cybersecurity Platform</span>
+            <h3 class="showcase-active-name" id="showcase-active-title">NetSentinel</h3>
+            <p class="showcase-active-desc" id="showcase-active-desc">
+              Network Vulnerability Assessment &amp; Security Posture Management Platform built to turn complex scans into clear, actionable scores.
+            </p>
+            <div class="project-tech-tags showcase-active-tags" id="showcase-active-tags">
+              <span class="tag">Next.js 15</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Python 3.10+</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Nmap</span>
+              <span class="tag">Docker</span>
+            </div>
+          </div>
+
+          <div class="showcase-active-actions" id="showcase-active-actions">
+            <a href="https://net-sentinel-lyart.vercel.app" target="_blank" rel="noopener noreferrer"
+              class="btn-primary" id="showcase-demo-link">
+              <span>Live Demo</span>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/shraoshi-2006/NetSentinel" target="_blank" rel="noopener noreferrer"
+              class="btn-secondary" id="showcase-repo-link">
+              <i class="fab fa-github" aria-hidden="true"></i>
+              <span>Source Code</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accessible Static Index of All 5 Project Links (No-JS & Quick Access) -->
+      <noscript>
+        <div class="container showcase-noscript">
+          <p>All projects:
+            <a href="https://github.com/shraoshi-2006/NetSentinel">NetSentinel</a> &bull;
+            <a href="https://github.com/shraoshi-2006/password_checker">Password Strength Checker</a> &bull;
+            <a href="https://github.com/shraoshi-2006/Weather-Dashboard">Weather Dashboard</a> &bull;
+            <a href="https://github.com/shraoshi-2006/study-buddy">Study Buddy</a> &bull;
+            <a href="https://github.com/shraoshi-2006/To-Do-list">Task Management App</a>
+          </p>
+        </div>
+      </noscript>
     </section>
 
 
@@ -1134,7 +1193,7 @@
   <script src="fluid.js?v=1.0"></script>
 
   <!-- Main JavaScript -->
-  <script src="script.js?v=4.2"></script>
+  <script src="script.js?v=4.4"></script>
 
 </body>
 
