@@ -118,7 +118,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=4.2">
+  <link rel="stylesheet" href="style.css?v=4.3">
 </head>
 
 <body class="loading">
@@ -131,20 +131,20 @@
     <div class="preloader-bg-glow glow-p2" aria-hidden="true"></div>
     <div class="preloader-grid" aria-hidden="true"></div>
 
-    <!-- Top Bar: Status Left, Live Date & Time Widget on Top Right -->
-
-    <div class="landing-datetime-widget" id="landing-datetime-widget" title="Live System Time">
-      <div class="datetime-icon" aria-hidden="true">
-        <i class="far fa-clock"></i>
-      </div>
-      <div class="datetime-content">
-        <div class="landing-date-text" id="landing-live-date">-- --- ----</div>
-        <div class="landing-time-text">
-          <span id="landing-live-time">--:--:-- --</span>
-          <span class="tz-pill" id="landing-tz-badge">LOCAL</span>
+    <!-- Top Bar: Live Date & Time Widget on Top Right -->
+    <div class="landing-top-bar">
+      <div class="landing-datetime-widget" id="landing-datetime-widget" title="Live System Time">
+        <div class="datetime-icon" aria-hidden="true">
+          <i class="far fa-clock"></i>
+        </div>
+        <div class="datetime-content">
+          <div class="landing-date-text" id="landing-live-date">-- --- ----</div>
+          <div class="landing-time-text">
+            <span id="landing-live-time">--:--:-- --</span>
+            <span class="tz-pill" id="landing-tz-badge">LOCAL</span>
+          </div>
         </div>
       </div>
-    </div>
     </div>
 
     <!-- Central High-Tech Scanner HUD -->
@@ -358,19 +358,22 @@
 
           <div class="about-narrative">
             <p class="lead-text">
-              I am an undergraduate cybersecurity student and full-stack developer based in Kolkata, currently pursuing my
+              I am an undergraduate cybersecurity student and full-stack developer based in Kolkata, currently pursuing
+              my
               <strong>B.Sc. in Cyber Security</strong> at <strong>Guru Nanak Institute of Technology (MAKAUT)</strong>.
             </p>
             <p>
               My journey in computing started with wanting to understand how systems actually work under the surface.
-              Rather than just memorizing textbook theories, I focus on core fundamentals: how data travels across ports,
+              Rather than just memorizing textbook theories, I focus on core fundamentals: how data travels across
+              ports,
               where applications leak sensitive information, and how software can be engineered defensively to stop
               threats before they occur.
             </p>
             <p>
               I learn best by engineering practical solutions — from developing autonomous vulnerability assessment
               scanners like <strong>NetSentinel</strong> to building responsive full-stack applications with
-              <strong>Next.js, FastAPI, and Python</strong>. My goal is to build resilient systems with clean code, strong
+              <strong>Next.js, FastAPI, and Python</strong>. My goal is to build resilient systems with clean code,
+              strong
               security hygiene, and real-world utility.
             </p>
 
@@ -432,7 +435,7 @@
                     <i class="far fa-calendar-alt" aria-hidden="true"></i> 2024 — Ongoing
                   </span>
                   <span class="edu-status-pill current">
-                    <span class="status-pulse-dot" aria-hidden="true"></span> Present
+                    <span class="status-pulse-dot" aria-hidden="false"></span> Present
                   </span>
                 </div>
 
@@ -444,10 +447,12 @@
                     <h4 class="edu-degree">B.Sc. in Cyber Security</h4>
                     <h5 class="edu-institution">Guru Nanak Institute of Technology</h5>
                     <p class="edu-meta">
-                      <i class="fas fa-location-dot" aria-hidden="true"></i> Kolkata, West Bengal &bull; MAKAUT Affiliated
+                      <i class="fas fa-location-dot" aria-hidden="true"></i> Kolkata, West Bengal &bull; MAKAUT
+                      Affiliated
                     </p>
                     <p class="edu-desc">
-                      Pursuing undergraduate degree focusing on network protocols, defensive security architectures, vulnerability assessment, and secure software development.
+                      Pursuing undergraduate degree focusing on network protocols, defensive security architectures,
+                      vulnerability assessment, and secure software development.
                     </p>
                     <div class="edu-tags">
                       <span class="edu-tag">Network Defense</span>
@@ -478,7 +483,8 @@
                       <i class="fas fa-location-dot" aria-hidden="true"></i> Uttarpara, West Bengal
                     </p>
                     <p class="edu-desc">
-                      Completed Higher Secondary curriculum with a focus in Science, cultivating strong analytical reasoning, mathematics, and computing foundations.
+                      Completed Higher Secondary curriculum with a focus in Science, cultivating strong analytical
+                      reasoning, mathematics, and computing foundations.
                     </p>
                     <div class="edu-tags">
                       <span class="edu-tag">Higher Secondary (12th)</span>
@@ -508,7 +514,8 @@
                       <i class="fas fa-location-dot" aria-hidden="true"></i> Uttarpara, West Bengal
                     </p>
                     <p class="edu-desc">
-                      Completed secondary education with comprehensive academic performance, establishing early interest in science, mathematics, and technology.
+                      Completed secondary education with comprehensive academic performance, establishing early interest
+                      in science, mathematics, and technology.
                     </p>
                     <div class="edu-tags">
                       <span class="edu-tag">Secondary (10th)</span>

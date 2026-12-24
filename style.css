@@ -190,7 +190,7 @@ body.nav-open {
   right: clamp(16px, 3.5vw, 36px);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   z-index: 20;
 }
 
@@ -224,6 +224,7 @@ body.nav-open {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  margin-left: auto;
   background: rgba(18, 24, 34, 0.82);
   border: 1px solid rgba(56, 189, 248, 0.32);
   border-radius: 12px;
@@ -3434,7 +3435,9 @@ svg {
 ----------------------------------------------------- */
 @media (max-height: 540px) {
   .preloader {
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
     padding-top: calc(12px + var(--sat));
     padding-bottom: calc(12px + var(--sab));
   }
