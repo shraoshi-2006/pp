@@ -645,3 +645,220 @@
   }
 })();
 
+
+// ======================================================
+// 4. FEATURED PROJECTS — CURVED 3D SHOWCASE INTERACTION
+// ======================================================
+(function initProjectShowcase() {
+  'use strict';
+
+  const stage = document.getElementById('showcase-arc-stage');
+  if (!stage) return;
+
+  const projects = [
+    {
+      badge: '01 • Flagship Cybersecurity Platform',
+      title: 'NetSentinel',
+      desc: 'Network Vulnerability Assessment & Security Posture Management Platform built to turn complex scans into clear, actionable scores.',
+      tags: ['Next.js 15', 'FastAPI', 'Python 3.10+', 'TypeScript', 'PostgreSQL', 'Nmap', 'Docker'],
+      demo: 'https://net-sentinel-lyart.vercel.app',
+      repo: 'https://github.com/shraoshi-2006/NetSentinel',
+      features: [
+        { title: 'Dual-Engine<br>Scanning', text: 'Fast Python socket pre-scans paired with deep Nmap service & port fingerprinting.' },
+        { title: '100-Point Posture<br>Score Model', text: 'Transparent scoring across ports, exposed services, HTTP headers, and risk vectors.' },
+        { title: 'Session Isolation<br>& JSON Export', text: 'Client separation via X-User-ID with actionable fixes and one-click structured export.' }
+      ]
+    },
+    {
+      badge: '02 • Web Security Tool',
+      title: 'Password Strength & Entropy Checker',
+      desc: 'Real-time entropy and security evaluator that analyzes passwords locally without ever sending keystrokes across the network.',
+      tags: ['JavaScript', 'Web Crypto', 'HTML5 / CSS3'],
+      demo: 'https://password-checker-delta-three.vercel.app/',
+      repo: 'https://github.com/shraoshi-2006/password_checker',
+      features: [
+        { title: 'Client-Side<br>Evaluation', text: 'Zero network calls — every keystroke stays strictly inside your browser memory.' },
+        { title: 'Entropy & Pattern<br>Detection', text: 'Checks length, character diversity, keyboard walks, and dictionary repetition.' },
+        { title: 'Instant Visual<br>Feedback', text: 'Clear strength breakdown and practical suggestions to harden weak credentials.' }
+      ]
+    },
+    {
+      badge: '03 • Full-Stack Web App',
+      title: 'Dynamic Weather Dashboard',
+      desc: 'Interactive meteorological app using asynchronous REST APIs to fetch, parse, and display multi-day forecasts with saved search history.',
+      tags: ['JavaScript', 'OpenWeather API', 'LocalStorage'],
+      demo: 'https://weather-dashboard-nu-jet.vercel.app/',
+      repo: 'https://github.com/shraoshi-2006/Weather-Dashboard',
+      features: [
+        { title: 'Live Forecast<br>Integration', text: 'Async REST calls deliver real-time conditions and multi-day outlook cards.' },
+        { title: 'Persistent Search<br>History', text: 'Recent locations stay saved in LocalStorage for quick one-click lookup.' },
+        { title: 'Responsive Clean<br>Interface', text: 'Adaptive layouts present temperature, humidity, and wind clearly on any screen.' }
+      ]
+    },
+    {
+      badge: '04 • Python CLI Utility',
+      title: 'Study Buddy Academic Assistant',
+      desc: 'Python-based utility engineered to automate academic note organization, parse syllabi materials, and track coursework deadlines.',
+      tags: ['Python 3', 'CLI Scripting', 'Data Parsing'],
+      demo: '',
+      repo: 'https://github.com/shraoshi-2006/study-buddy',
+      features: [
+        { title: 'Automated Note<br>Organization', text: 'Structures technical coursework files cleanly into predictable topic hierarchies.' },
+        { title: 'Syllabus & Data<br>Parsing', text: 'Extracts key milestones and module details directly from study documents.' },
+        { title: 'Deadline & Exam<br>Tracking', text: 'Keeps assignments and revision priorities organized right from the terminal.' }
+      ]
+    },
+    {
+      badge: '05 • Frontend Productivity App',
+      title: 'Clean Task Management Application',
+      desc: 'Responsive productivity app focusing on clean state handling, priority filtering, LocalStorage persistence, and keyboard accessibility.',
+      tags: ['JavaScript', 'DOM API', 'CSS3'],
+      demo: 'https://to-do-list-nine-lac-37.vercel.app/',
+      repo: 'https://github.com/shraoshi-2006/To-Do-list',
+      features: [
+        { title: 'Clean Client<br>State Handling', text: 'Fast add, toggle, edit, and delete workflows without unnecessary bloat.' },
+        { title: 'Priority Filtering<br>& Persistence', text: 'Sort active or completed tasks with automatic LocalStorage syncing.' },
+        { title: 'Keyboard-First<br>Accessibility', text: 'Semantic controls and clear focus states make rapid navigation effortless.' }
+      ]
+    }
+  ];
+
+  const cards = Array.from(stage.querySelectorAll('.arc-project-card'));
+  const dots = Array.from(document.querySelectorAll('.arc-dot'));
+  const prevBtn = document.getElementById('arc-prev');
+  const nextBtn = document.getElementById('arc-next');
+  const featuresGrid = document.getElementById('showcase-features-grid');
+  const activeBar = document.querySelector('.showcase-active-bar');
+  const badgeEl = document.getElementById('showcase-active-badge');
+  const titleEl = document.getElementById('showcase-active-title');
+  const descEl = document.getElementById('showcase-active-desc');
+  const tagsEl = document.getElementById('showcase-active-tags');
+  const demoLink = document.getElementById('showcase-demo-link');
+  const repoLink = document.getElementById('showcase-repo-link');
+
+  let activeIndex = 0;
+  let swapTimer = null;
+
+  // Shortest circular offset in [-2, 2] for 5 items
+  function getRelativePos(index, center) {
+    const total = projects.length;
+    let diff = index - center;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  }
+
+  function renderDetails(index) {
+    const p = projects[index];
+    if (!p) return;
+
+    if (featuresGrid) featuresGrid.classList.add('is-updating');
+    if (activeBar) activeBar.classList.add('is-updating');
+
+    if (swapTimer) clearTimeout(swapTimer);
+    swapTimer = setTimeout(() => {
+      if (badgeEl) badgeEl.textContent = p.badge;
+      if (titleEl) titleEl.textContent = p.title;
+      if (descEl) descEl.textContent = p.desc;
+
+      if (tagsEl) {
+        tagsEl.innerHTML = p.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+      }
+
+      if (demoLink) {
+        if (p.demo) {
+          demoLink.href = p.demo;
+          demoLink.style.display = 'inline-flex';
+        } else {
+          demoLink.style.display = 'none';
+        }
+      }
+
+      if (repoLink) {
+        repoLink.href = p.repo;
+      }
+
+      if (featuresGrid) {
+        featuresGrid.innerHTML = p.features
+          .map(
+            (f) =>
+              `<div class="showcase-feature-col"><h3>${f.title}</h3><p>${f.text}</p></div>`
+          )
+          .join('');
+        featuresGrid.classList.remove('is-updating');
+      }
+
+      if (activeBar) activeBar.classList.remove('is-updating');
+    }, 120);
+  }
+
+  function setActive(index) {
+    const total = projects.length;
+    activeIndex = ((index % total) + total) % total;
+
+    cards.forEach((card) => {
+      const idx = Number(card.getAttribute('data-project-index'));
+      const pos = getRelativePos(idx, activeIndex);
+      card.setAttribute('data-pos', String(pos));
+      const isCurrent = idx === activeIndex;
+      card.classList.toggle('is-active', isCurrent);
+      card.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+    });
+
+    dots.forEach((dot) => {
+      const idx = Number(dot.getAttribute('data-project-index'));
+      const isCurrent = idx === activeIndex;
+      dot.classList.toggle('is-active', isCurrent);
+      dot.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+    });
+
+    renderDetails(activeIndex);
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      setActive(Number(card.getAttribute('data-project-index')));
+    });
+  });
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      setActive(Number(dot.getAttribute('data-project-index')));
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => setActive(activeIndex - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => setActive(activeIndex + 1));
+  }
+
+  // Keyboard arrow navigation when focused inside gallery controls/stage
+  const section = document.getElementById('projects');
+  if (section) {
+    section.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setActive(activeIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setActive(activeIndex + 1);
+      }
+    });
+  }
+
+  // Touch swipe support on mobile
+  let touchStartX = 0;
+  stage.addEventListener('touchstart', (e) => {
+    if (e.changedTouches.length) touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) {
+      setActive(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+    }
+  }, { passive: true });
+})();
+
