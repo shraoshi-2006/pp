@@ -31,14 +31,14 @@
     COLOR_CYCLE_SPEED: 0.0018     // Palette transition speed
   };
 
-  // Palette: Electric Cyan, Refined Indigo, Cyber Emerald, Neon Violet, Warm Coral
+  // Palette: Black & Dusty Purple (#2C2830) with muted mauve & lavender highlights
   const PALETTE = [
-    { r: 0.22, g: 0.74, b: 0.97 }, // Electric Cyan (#38bdf8)
-    { r: 0.39, g: 0.40, b: 0.95 }, // Refined Indigo (#6366f1)
-    { r: 0.06, g: 0.73, b: 0.51 }, // Cyber Emerald (#10b981)
-    { r: 0.66, g: 0.33, b: 0.97 }, // Neon Violet (#a855f7)
-    { r: 0.96, g: 0.25, b: 0.37 }, // Cyber Coral (#f43f5e)
-    { r: 0.49, g: 0.83, b: 0.99 }  // Bright Sky (#7dd3fc)
+    { r: 0.17, g: 0.16, b: 0.19 }, // Dusty Purple (#2C2830)
+    { r: 0.43, g: 0.37, b: 0.48 }, // Muted Plum (#6D5F7A)
+    { r: 0.55, g: 0.48, b: 0.61 }, // Dusty Mauve (#8B7A9B)
+    { r: 0.72, g: 0.66, b: 0.79 }, // Lavender Mist (#B8A9C9)
+    { r: 0.29, g: 0.25, b: 0.33 }, // Deep Dusty Purple (#4A4154)
+    { r: 0.35, g: 0.30, b: 0.40 }  // Twilight Purple (#594D66)
   ];
 
   function getPaletteColor(t) {
